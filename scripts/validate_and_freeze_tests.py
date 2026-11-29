@@ -13,6 +13,7 @@ import shlex
 import subprocess
 import sys
 import tempfile
+import textwrap
 import time
 from collections.abc import Iterable
 from datetime import datetime, timezone
@@ -322,17 +323,39 @@ def apply_frozen_mutation_diff(source_path: Path, diff: str, expected_relative_p
         # context match even if the header coordinate happens to match; otherwise
         # a coincidental duplicate could patch the wrong function. Insertion-only
         # hunks have no old context and therefore fail closed.
-        matches = [
-            candidate
-            for candidate in range(max(0, len(source_lines) - old_count + 1))
-            if source_lines[candidate : candidate + old_count] == old_chunk
-        ]
+        old_text = "".join(old_chunk)
+        old_dedented = textwrap.dedent(old_text)
+        matches = []
+        for candidate in range(max(0, len(source_lines) - old_count + 1)):
+            source_chunk = source_lines[candidate : candidate + old_count]
+            if source_chunk == old_chunk or textwrap.dedent("".join(source_chunk)) == old_dedented:
+                matches.append(candidate)
         if old_count == 0 or len(matches) != 1:
             raise ValueError(
                 f"mutant diff context does not uniquely match the frozen source at line {old_start}"
             )
         source_index = matches[0]
-        source_lines[source_index : source_index + old_count] = new_chunk
+        actual_chunk = source_lines[source_index : source_index + old_count]
+        if actual_chunk == old_chunk:
+            replacement_chunk = new_chunk
+        else:
+            first_old = next((line for line in old_chunk if line.strip()), "")
+            first_actual = next((line for line in actual_chunk if line.strip()), "")
+            diff_indent = first_old[: len(first_old) - len(first_old.lstrip(" \t"))]
+            actual_indent = first_actual[: len(first_actual) - len(first_actual.lstrip(" \t"))]
+            if len(actual_indent) < len(diff_indent):
+                raise ValueError("mutant diff indentation is incompatible with the frozen source")
+            if diff_indent and actual_indent.endswith(diff_indent):
+                outer_indent = actual_indent[: len(actual_indent) - len(diff_indent)]
+            elif not diff_indent:
+                outer_indent = actual_indent
+            else:
+                width_delta = len(actual_indent.expandtabs(8)) - len(diff_indent.expandtabs(8))
+                if width_delta < 0:
+                    raise ValueError("mutant diff indentation is incompatible with the frozen source")
+                outer_indent = " " * width_delta
+            replacement_chunk = [outer_indent + line if line.strip() else line for line in new_chunk]
+        source_lines[source_index : source_index + old_count] = replacement_chunk
         hunk_count += 1
     if hunk_count == 0:
         raise ValueError("mutant diff contains no unified-diff hunks")
@@ -815,6 +838,11 @@ def main() -> int:
         action="store_true",
         help="Use the exact frozen mutant diff and repeat only the candidate node; the official C1 suite is checked separately.",
     )
+    parser.add_argument(
+        "--guided-direct-diff-validation",
+        action="store_true",
+        help="For a Guided candidate, apply each archived eligible survivor diff directly and repeat only the candidate node. This avoids mutmut CLI name parsing for archived IDs.",
+    )
     parser.add_argument("--timeout-seconds", type=int, default=180)
     parser.add_argument("--mutmut-timeout-seconds", type=int, default=900)
     parser.add_argument(
@@ -886,6 +914,10 @@ def main() -> int:
             raise ValueError("controlled Guided input does not contain exactly its paired target mutant")
     if args.paired_direct_diff_validation and pair_metadata is None:
         raise ValueError("paired direct-diff validation requires frozen paired-condition metadata")
+    if args.guided_direct_diff_validation and method != "mutation_guided":
+        raise ValueError("guided direct-diff validation is valid only for Mutation-Guided candidates")
+    if args.guided_direct_diff_validation and args.paired_direct_diff_validation:
+        raise ValueError("select one direct-diff validation mode")
     if runtime_manifest["task_id"] != generation_run["task_id"] or runtime_manifest["checkpoint_id"] != generation_run["checkpoint_id"]:
         raise ValueError("runtime stage does not match the generation checkpoint")
     if runtime_manifest["base_tests_sha256"] != input_manifest["base_tests_sha256"]:
@@ -1141,7 +1173,11 @@ def main() -> int:
             "runs": [],
             "target_mutant_results": [],
             "target_validation_suite_sha256": None,
-            "validation_mode": "paired_direct_mutant_diff" if args.paired_direct_diff_validation else "full_suite_plus_mutmut",
+            "validation_mode": (
+                "paired_direct_mutant_diff" if args.paired_direct_diff_validation
+                else "full_suite_plus_exact_guided_mutant_diffs" if args.guided_direct_diff_validation
+                else "full_suite_plus_mutmut"
+            ),
             "status": "rejected" if rejection else "pending",
             "rejection_reason": rejection,
         }
@@ -1246,6 +1282,18 @@ def main() -> int:
                                 candidate_stage,
                                 evaluation_target_ids,
                                 paired_target_records,
+                                candidate_dir,
+                                candidate_test_ids=ids,
+                                runtime_manifest=runtime_manifest,
+                                timeout=args.timeout_seconds,
+                                repeat_runs=args.target_repeat_runs,
+                            )
+                        elif args.guided_direct_diff_validation:
+                            guided_target_records = {item["mutant_id"]: item for item in eligible_mutants}
+                            target_results, elapsed, target_error = verify_paired_targets_from_diffs(
+                                candidate_stage,
+                                evaluation_target_ids,
+                                guided_target_records,
                                 candidate_dir,
                                 candidate_test_ids=ids,
                                 runtime_manifest=runtime_manifest,

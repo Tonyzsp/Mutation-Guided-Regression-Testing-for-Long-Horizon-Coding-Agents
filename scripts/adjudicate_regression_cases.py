@@ -68,8 +68,10 @@ def main() -> int:
         case_review_dir = review_dir / case_id
         case_review_dir.mkdir(exist_ok=True)
         response_path = case_review_dir / "review.json"
-        run_path = case_review_dir / "run_manifest.json"
-        previous_run = json.loads(run_path.read_text(encoding="utf-8")) if run_path.is_file() else None
+        legacy_run_path = case_review_dir / "run_manifest.json"
+        run_path = case_review_dir / ("run.json" if len(str(legacy_run_path.resolve())) >= 240 else "run_manifest.json")
+        previous_path = run_path if run_path.is_file() else (legacy_run_path if legacy_run_path.is_file() else None)
+        previous_run = json.loads(previous_path.read_text(encoding="utf-8")) if previous_path else None
         if response_path.is_file() and previous_run and previous_run.get("status") == "complete":
             results.extend(json.loads(response_path.read_text(encoding="utf-8"))["reviews"])
             print(f"[{index}/{len(cases)}] REUSE {case_id}", flush=True)
@@ -177,6 +179,7 @@ def main() -> int:
             "token_usage": next((item.get("token_usage") for item in attempts if item.get("token_usage")), None),
             "created_at_utc": datetime.now(timezone.utc).isoformat(),
         }
+        run_path.parent.mkdir(parents=True, exist_ok=True)
         run_path.write_text(json.dumps(run_manifest, indent=2) + "\n", encoding="utf-8")
         confidence = float(accepted["confidence"])
         results.append(accepted)
