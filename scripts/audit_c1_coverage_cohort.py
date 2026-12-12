@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from datetime import datetime, timezone
@@ -38,8 +39,22 @@ def package_source_hashes(task: str, source_paths: list[str], workspace_path: st
 
 
 def main() -> int:
-    cohort = read_json(COHORT)
-    baseline = read_json(BASELINE)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cohort", type=Path, default=COHORT)
+    parser.add_argument("--baseline", type=Path, default=BASELINE)
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    args = parser.parse_args()
+    cohort_path = args.cohort.resolve(strict=True)
+    baseline_path = args.baseline.resolve(strict=True)
+    output_path = args.output.resolve()
+    if not cohort_path.is_relative_to(RESULT_ROOT.resolve(strict=True)):
+        raise ValueError("coverage cohort file must remain under the C1 result root")
+    if not baseline_path.is_relative_to(RESULT_ROOT.resolve(strict=True)):
+        raise ValueError("baseline audit must remain under the C1 result root")
+    if not output_path.is_relative_to(RESULT_ROOT.resolve(strict=True)):
+        raise ValueError("output report must remain under the C1 result root")
+    cohort = read_json(cohort_path)
+    baseline = read_json(baseline_path)
     baseline_by_task = {row["task_id"]: row for row in baseline["records"]}
     records: list[dict[str, Any]] = []
     errors: list[dict[str, str]] = []
@@ -56,12 +71,17 @@ def main() -> int:
             manifest = read_json(bundle / "coverage_run_manifest.json")
             package = read_json(PACKAGE_ROOT / task / "C1" / "package.json")
             baseline_row = baseline_by_task[task]
+            if baseline_row.get("base_tests_sha256") != package.get("base_tests_sha256"):
+                raise ValueError("current baseline audit differs from the sanitized package base-test hash")
             expected_sources = package_source_hashes(task, manifest["source_paths"], package["workspace_path"])
             if manifest.get("format") != "rq1-checkpoint-coverage/v1":
                 raise ValueError("unexpected coverage manifest format")
             if manifest.get("task_id") != task or manifest.get("checkpoint_id") != "C1":
                 raise ValueError("coverage manifest identifies a different checkpoint")
-            if manifest.get("base_tests_sha256") != baseline_row.get("base_tests_sha256"):
+            if (
+                manifest.get("base_tests_sha256") != baseline_row.get("base_tests_sha256")
+                or manifest.get("base_tests_sha256") != package.get("base_tests_sha256")
+            ):
                 raise ValueError("coverage report base-tests hash differs from final C1 baseline")
             if manifest.get("source_sha256") != expected_sources:
                 raise ValueError("coverage report source hash differs from sanitized C1 package")
@@ -98,7 +118,8 @@ def main() -> int:
         "records": records,
         "errors": errors,
     }
-    OUTPUT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({key: report[key] for key in ("status", "task_count", "expected_task_count", "errors")}, ensure_ascii=False))
     return 0 if report["status"] == "complete" else 1
 

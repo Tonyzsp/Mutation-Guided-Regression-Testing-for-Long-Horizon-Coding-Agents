@@ -1,6 +1,6 @@
 # RQ1 Final V2 Protocol: Vanilla Evaluation
 
-**Status:** Governing protocol for the final Vanilla comparator. Use one final Vanilla cohort in future analysis; do not report historical generation batches as separate Vanilla conditions. The frozen suite path below keeps its original storage suffix for provenance only.
+> **Historical protocol — superseded for the final 50-test comparison.** This document describes evaluation of the earlier Vanilla v5 cohort with 65 retained tests. The current final comparison uses Vanilla-50 selected from that retained pool. Use [Final RQ1 Three-Suite Workflow](rq1_final_three_suite_protocol.md) for the active suite counts and evaluation definition. Keep this file only to reproduce the earlier 65-test evaluation record.
 
 ## 1. Purpose and interpretation
 

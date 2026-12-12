@@ -1,9 +1,9 @@
 # B-side Test Generation Protocol (Draft)
 
-**Status:** Method validation is closed; full-cohort artifacts are available. For current MG execution and combined reporting, use the [Unified Mutation-Guided Protocol](rq1_mutation_guided_unified_protocol.md); the frozen full-study budget remains provenance for the original study design. The [team protocol](experiment_protocol.md) remains authoritative for shared decisions.
+**Status:** Historical B-side implementation plan. For the current final three-suite cohort, use [Final RQ1 Three-Suite Workflow](rq1_final_three_suite_protocol.md) and [MG-50 Method Explainer](mg50_methodology_explainer.md). This document remains useful for the original mutant-runner details but its batch/budget instructions do not define the final MG-50 construction.
 **Scope:** Mutation analysis and generated-test preparation for RQ1. The team protocol is authoritative for checkpoint construction, legal test access, and regression adjudication.
 
-> **Protocol note:** This document preserves the earlier B-side implementation plan. Do not use its historical batch sections as separate current MG procedures; follow the [Unified Mutation-Guided Protocol](rq1_mutation_guided_unified_protocol.md) for the consolidated generation and validation rules.
+> **Protocol note:** This document preserves the earlier B-side implementation plan. Do not use its historical batch sections as separate current MG procedures; follow the [Final RQ1 Three-Suite Workflow](rq1_final_three_suite_protocol.md) and [MG-50 Method Explainer](mg50_methodology_explainer.md) for the current method and validation gates.
 
 ## 1. Research question and comparison
 

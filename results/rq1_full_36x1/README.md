@@ -33,8 +33,9 @@ model provider, not a claim that no ChatGPT plan allowance was consumed.
 Headline runner metrics: 7/196 checkpoints strictly solved (3.6%); 21/196 isolated
 solved (10.7%); 80/196 core solved (40.8%); mean total test pass rate 0.651.
 These are **trajectory-quality metrics**, not RQ1 regression-detection results.
-The latter still require frozen test-suite execution on later checkpoints and
-LLM/human adjudication, as specified in `docs/experiment_protocol.md`.
+The current regression comparison uses separately frozen Original, Vanilla-50,
+and MG-50 suites. Follow `docs/rq1_final_three_suite_protocol.md` for the current
+method and `docs/experiment_protocol.md` only for the original benchmark-run plan.
 
 ## Deliberately excluded raw artifacts
 

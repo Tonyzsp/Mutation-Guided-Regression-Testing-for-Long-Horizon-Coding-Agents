@@ -1,6 +1,6 @@
 # RQ1 Experiment Protocol
 
-> **Archived planning document.** The final operational rules are now the [Unified Mutation-Guided Protocol](rq1_mutation_guided_unified_protocol.md) and [Vanilla Final V2 Protocol](rq1_vanilla_final_v2_protocol.md). The historical equal-generation-budget framing and status table below do not govern the final comparison. Future reporting uses one final MG cohort and one final Vanilla cohort; the available Vanilla suite receives no new generation calls, so the comparison must disclose the generation-budget asymmetry.
+> **Archived planning document.** This file preserves the original shared RQ1 plan and early status table. For the current equal-test-count comparison, follow [Final RQ1 Three-Suite Workflow](rq1_final_three_suite_protocol.md). The historical equal-generation-budget framing and status table below do not govern the final comparison.
 
 ## Scope and frozen benchmark inputs
 

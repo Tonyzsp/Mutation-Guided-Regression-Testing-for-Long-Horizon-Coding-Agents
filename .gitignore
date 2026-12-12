@@ -20,6 +20,10 @@ results/*
 !results/rq1_full_36x1/
 !results/rq1_full_36x1/**
 
+# Collaborator handoffs may contain large payloads and private blinded-case mappings.
+# Share them as access-controlled, checksummed archives rather than source commits.
+handoff/
+
 # Checkpoint packages are distributed as a Release asset, not Git blobs.
 artifacts/*
 !artifacts/README.md

@@ -1,9 +1,8 @@
 # Checkpoint-package release artifact
 
-`rq1_full_36x1_checkpoint_packages.tar.xz` is the distributable Part A input for
-the test-generation work. It is deliberately ignored by Git: at 132 MB it exceeds
-GitHub's ordinary 100 MB per-file limit. Upload it as a GitHub Release asset named
-`rq1-full-36x1-checkpoints` after pushing this repository commit.
+This is the benchmark input asset for the current 36-task study. The raw archive is distributed through the repository's [rq1-full-36x1 GitHub Release](https://github.com/Tonyzsp/Mutation-Guided-Regression-Testing-for-Long-Horizon-Coding-Agents/releases/tag/rq1-full-36x1), not as a Git blob. The active three-suite protocol is [docs/rq1_final_three_suite_protocol.md](../docs/rq1_final_three_suite_protocol.md).
+
+`rq1_full_36x1_checkpoint_packages.tar.xz` is the distributable benchmark input. It is deliberately ignored by Git: at 132 MB it exceeds GitHub's ordinary 100 MB per-file limit. Download the existing Release asset; do not add the archive to a source commit.
 
 | Field | Value |
 | --- | --- |
@@ -43,12 +42,7 @@ only that package, not a later `C<n+1>` directory.
 ## Download and extract
 
 Download the archive from the GitHub Release and verify the SHA-256 shown above.
-Extract it under the ignored `data/checkpoints/` directory, then immediately run
-`python scripts/isolate_checkpoint_tests.py --apply` followed by
-`python scripts/validate_checkpoint_package.py`. Do not give the raw archive tree to a
-generator. The isolation script moves hidden, excluded, and later-checkpoint files to
-their separate roots, then updates package.json, index.json, and the isolation
-manifest hashes.
+Extract it under the ignored `data/checkpoints/` directory. When starting from the raw archive, run `python scripts/isolate_checkpoint_tests.py --apply` followed by `python scripts/validate_checkpoint_package.py`. Do not give the raw archive tree to a generator. Isolation moves hidden, excluded, and later-checkpoint files to separate roots, then updates package and isolation manifests. If the working directory already contains the sanitized package tree and a valid isolation manifest, run only the validator; do not apply isolation twice.
 
 On Linux, macOS, or WSL:
 

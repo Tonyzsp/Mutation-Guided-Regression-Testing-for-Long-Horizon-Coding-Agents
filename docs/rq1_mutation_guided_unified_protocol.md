@@ -1,6 +1,6 @@
 # Unified Mutation-Guided Protocol for RQ1 Preparation and Evaluation
 
-**Status:** Governing MG method protocol for the final RQ1 cohort. The final MG suite combines the accepted C1 MG tests into one frozen cohort; prior run IDs and budget locks remain immutable provenance, but future reporting does not split the cohort by historical batch. The companion [Vanilla Final V2 Protocol](rq1_vanilla_final_v2_protocol.md) defines the frozen Vanilla comparator and its later-checkpoint evaluation. Their evaluation conditions are paired; their test-generation budgets are not equal.
+> **Historical protocol — superseded for the final 50-test comparison.** This document records the earlier MG v1/recovery-v2 workflow and the 25-test stage. It is retained for provenance, not as the active cohort definition. Use [Final RQ1 Three-Suite Workflow](rq1_final_three_suite_protocol.md) for the current Original / Vanilla-50 / MG-50 comparison and [MG-50 Method Explainer](mg50_methodology_explainer.md) for the consolidated method.
 
 ## 1. Scope and information boundary
 
@@ -43,7 +43,7 @@ Use one fixed, method-blinded GPT-6 Luna medium judge for all cases. Provide the
 
 ## 6. Reporting and current conformance note
 
-Report the final MG cohort as one result: tasks and empty suites, mutants and triage, generation calls/candidates/retained tests, C1 validation, later-checkpoint observations, LLM verdicts, deduplicated events, coverage, and RQ3 lineage. The current final suite contains 25 retained MG tests across 16 tasks and its combined ledger records 372 unique confirmed event episodes, including 6 events attributed only to MG-generated tests. A comparison with Vanilla follows the companion protocol and must disclose that Vanilla received no incremental generation budget; it is not an equal-generation-budget estimate.
+**Historical v1/v2 status only:** that earlier MG-only package contained 25 retained MG tests across 16 tasks and its own adjudicated event ledger. Those values are not the final MG-50 suite or the final three-suite comparison. Do not carry the historical v1/v2 counts forward as current results.
 
 The latest validation rule requires three target-mutant repetitions. The older frozen records for 13 retained tests document only one target-mutant repetition; this protocol does not retroactively upgrade those records. Keep their actual evidence visible in the combined report, and re-run those checks if a claim requires every retained test to satisfy the uniform three-run target-kill gate. Existing run IDs and locked configurations are not edited when this consolidated policy is adopted.
 
