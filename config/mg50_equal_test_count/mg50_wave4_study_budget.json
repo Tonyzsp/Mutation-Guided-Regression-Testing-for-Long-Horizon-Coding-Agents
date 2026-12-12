@@ -1,0 +1,84 @@
+{
+  "candidate_review": {
+    "calls_per_method_task_max": 1,
+    "candidates_per_review_call_max": 8,
+    "max_total_calls": 26,
+    "method_blind": true,
+    "reasoning_effort": "medium",
+    "requested_output_tokens_per_call": 2048,
+    "retry_policy": "One blind C1 review call per task in this wave; do not repeat attempted reviews.",
+    "reviewer_model": "gpt-6-luna"
+  },
+  "experiment_id": "rq1_equal_test_count_mg50_supplemental_wave4_new_family_triage_20261127",
+  "format": "rq1-recovery-v2-generator-adapter-budget/v1",
+  "generation": {
+    "max_calls_per_method_task": 1,
+    "max_candidates_per_method_task": 8,
+    "model": "gpt-6-luna",
+    "reasoning_effort": "medium",
+    "requested_output_tokens_per_call": 8192,
+    "requested_output_tokens_per_method_task": 8192
+  },
+  "model": {
+    "decoding": "Codex service default",
+    "model_id": "gpt-6-luna",
+    "provider": "openai_codex",
+    "reasoning_effort": "medium",
+    "temperature": null
+  },
+  "mutant_hint_selection": {
+    "family_key": [
+      "task_id",
+      "source_file",
+      "enclosing_function",
+      "mutmut_operator_or_inferred_ast_kind",
+      "normalized_ast_edit"
+    ],
+    "future_results_used_for_selection": false,
+    "guided_max_hints_per_task": 16,
+    "inconclusive_inventory_count_at_protocol_freeze": 1047,
+    "inconclusive_items_are_hints": false,
+    "operator_field_policy": "Use the raw mutmut operator when present. If null, infer a conservative operator/edit kind from the old/new AST in the diff and mark it as inferred; never represent an inferred label as mutmut-provided.",
+    "per_task_family_cap": 16,
+    "representative_rule": "Choose the lexicographically smallest stable mutant ID in each family.",
+    "selection_rule": "Sort family representatives within each (source_file, operator_or_inferred_ast_kind) stratum by mutant ID; take one per stratum in sorted round-robin order until the cap is reached.",
+    "survivor_inventory_count_at_protocol_freeze": 8490,
+    "triage": {
+      "malformed_or_unavailable_result": "Mark selected families deferred; do not retry or silently pass them to Guided generation.",
+      "max_calls_per_task": 1,
+      "max_family_representatives_per_call": 16,
+      "max_requested_output_tokens_total": 106496,
+      "max_technical_retries_per_task": 0,
+      "max_total_calls": 26,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "requested_output_tokens_per_call": 4096,
+      "retry_only_if_no_structured_response": false,
+      "timeout_seconds_per_attempt": 900
+    },
+    "triage_cost_is_separate_from_generation_budget": true,
+    "unselected_survivor_status": "deferred_by_preregistered_hint_budget"
+  },
+  "scope": "C1-only MG-50 expansion wave 4. Re-triage the next previously deferred survivor-family representatives (after the prior 16-family sample), excluding already target-verified mutants. One triage and generation call per selected task, up to eight candidates; method-blind C1 review and unchanged three-run validation gates. No later-checkpoint information.",
+  "source_checkpoint_validation": {
+    "candidate_plus_base_repeat_runs": 3,
+    "final_combined_suite_repeat_runs_per_method_task": 3,
+    "guided_target_mutant_repeat_runs": 3,
+    "timeout_seconds_per_run": 900
+  },
+  "wave_policy": {
+    "excluded_tasks": {
+      "cfgpipe": "Excluded because an earlier generation attempt was launched but its response was not captured; no repeat call."
+    },
+    "later_checkpoint_information_used": false,
+    "max_generation_calls": 26,
+    "max_triage_calls": 26,
+    "only_c1_information": true,
+    "per_task_candidate_file_cap": 8,
+    "per_task_generation_calls": 1,
+    "per_task_triage_calls": 1,
+    "regression_outcomes_used": false,
+    "triage_selection": "Next stratified round-robin family representatives after the prior 16-family sample; exclude mutants already target-verified by the MG-39 frozen suite.",
+    "wave": 4
+  }
+}

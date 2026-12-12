@@ -1,0 +1,43 @@
+{
+  "budget": {
+    "attempt_policy": "One generation call per focused task using fresh C1 survivor-family hints; no retries after a request may have been sent.",
+    "binding_dimensions": [
+      "launched_calls",
+      "candidate_file_count"
+    ],
+    "candidate_unit": "candidate files; each file may define exactly one top-level pytest test function",
+    "max_calls": 1,
+    "max_candidates": 8,
+    "max_output_tokens": 8192,
+    "per_call_output_tokens": 8192,
+    "repair_calls": 0,
+    "token_usage_policy": "Record service-reported usage when available. 4096 is a requested output-token target, not a guaranteed hard limit."
+  },
+  "budget_id": "rq1-mg50-c1-wave5-gpt6-luna-medium-1call-8192out-8candidates-20261127",
+  "data_policy": {
+    "file_backup_errors": "Excluded from released legal base_tests packages and isolated under data/excluded_tests.",
+    "hidden_and_future_data": "Never supplied to generation, triage, review, or validation.",
+    "trajectory_provenance": "Release snapshots and per-checkpoint agent_run_manifest.json are the frozen trajectories."
+  },
+  "model": {
+    "decoding_note": "Use Codex service default; the CLI does not expose a temperature override.",
+    "model_config_id": "openai-codex-gpt-6-luna-medium-rq1-recovery-v2",
+    "model_id": "gpt-6-luna",
+    "provider": "openai_codex",
+    "reasoning_effort": "medium",
+    "temperature": null
+  },
+  "output_schema": "schemas/codex-generated-test-candidates-gap-v2.schema.json",
+  "prompt_template_version": "c1_mg50_next_family_wave5",
+  "require_generation_assessment": true,
+  "schema_version": 1,
+  "scope": "C1-only MG-50 top-up wave 5 for five tasks with remaining fresh survivor families after excluding the original and wave-4 family samples and all target-verified mutants in the MG-47 candidate suite. l2m is omitted because no additional family representative remains after these exclusions. One triage and generation call per task, up to eight candidates.",
+  "validation": {
+    "base_suite_rule": "Preserve the complete legal C1 base suite and hash-matched baseline audit.",
+    "correctness_rule": "Retain only candidates whose asserted behavior is directly specified and whose method-blind correctness review verdict is correct.",
+    "flakiness_rule": "Reject a candidate if collection or any source-checkpoint execution run fails, times out, is unstable, or introduces a failure beyond the stable C1 baseline.",
+    "guided_rule": "A retained Guided candidate must kill at least one named same-checkpoint surviving mutant in all three fresh runs.",
+    "repeat_runs": 3,
+    "target_repeat_runs": 3
+  }
+}

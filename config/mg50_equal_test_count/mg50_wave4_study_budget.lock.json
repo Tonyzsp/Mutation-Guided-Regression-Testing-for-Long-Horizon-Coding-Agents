@@ -1,0 +1,7 @@
+{
+  "budget_path": "config/mg50_equal_test_count/mg50_wave4_study_budget.json",
+  "change_policy": "New C1-only wave-4 budget. Waves 1-3 and the MG-39 frozen suite are immutable.",
+  "experiment_id": "rq1_equal_test_count_mg50_supplemental_wave4_new_family_triage_20261127",
+  "format": "rq1-equal-test-count-study-budget-lock/v1",
+  "sha256": "dcc309fe991ba4113b78c47ae0f233caac3765a1ad577e54daf0e4487dcca265"
+}

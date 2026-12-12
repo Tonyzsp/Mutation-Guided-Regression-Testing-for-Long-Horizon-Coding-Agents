@@ -1,0 +1,89 @@
+{
+  "candidate_review": {
+    "calls_per_method_task_max": 1,
+    "candidates_per_review_call_max": 8,
+    "max_total_calls": 5,
+    "method_blind": true,
+    "reasoning_effort": "medium",
+    "requested_output_tokens_per_call": 2048,
+    "retry_policy": "One blind C1 review call per task; do not repeat an attempted review.",
+    "reviewer_model": "gpt-6-luna"
+  },
+  "experiment_id": "rq1_equal_test_count_mg50_supplemental_wave6_20261127",
+  "format": "rq1-recovery-v2-generator-adapter-budget/v1",
+  "generation": {
+    "max_calls_per_method_task": 1,
+    "max_candidates_per_method_task": 8,
+    "model": "gpt-6-luna",
+    "reasoning_effort": "medium",
+    "requested_output_tokens_per_call": 8192,
+    "requested_output_tokens_per_method_task": 8192
+  },
+  "model": {
+    "decoding": "Codex service default",
+    "model_id": "gpt-6-luna",
+    "provider": "openai_codex",
+    "reasoning_effort": "medium",
+    "temperature": null
+  },
+  "mutant_hint_selection": {
+    "family_key": [
+      "task_id",
+      "source_file",
+      "enclosing_function",
+      "mutmut_operator_or_inferred_ast_kind",
+      "normalized_ast_edit"
+    ],
+    "future_results_used_for_selection": false,
+    "guided_max_hints_per_task": 16,
+    "inconclusive_inventory_count_at_protocol_freeze": 1047,
+    "inconclusive_items_are_hints": false,
+    "operator_field_policy": "Use the raw mutmut operator when present. If null, infer a conservative operator/edit kind from the old/new AST in the diff and mark it as inferred; never represent an inferred label as mutmut-provided.",
+    "per_task_family_cap": 16,
+    "representative_rule": "Choose the lexicographically smallest stable mutant ID in each family.",
+    "selection_rule": "Sort family representatives within each (source_file, operator_or_inferred_ast_kind) stratum by mutant ID; take one per stratum in sorted round-robin order until the cap is reached.",
+    "survivor_inventory_count_at_protocol_freeze": 8490,
+    "triage": {
+      "malformed_or_unavailable_result": "Mark selected families deferred; do not retry or pass them to Guided generation.",
+      "max_calls_per_task": 1,
+      "max_family_representatives_per_call": 16,
+      "max_requested_output_tokens_total": 20480,
+      "max_technical_retries_per_task": 0,
+      "max_total_calls": 5,
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "requested_output_tokens_per_call": 4096,
+      "retry_only_if_no_structured_response": false,
+      "timeout_seconds_per_attempt": 900
+    },
+    "triage_cost_is_separate_from_generation_budget": true,
+    "unselected_survivor_status": "deferred_by_preregistered_hint_budget"
+  },
+  "scope": "C1-only MG-50 top-up wave 6 for five tasks with strict C1-retained tests in wave 4 or 5. Select the next survivor-family representatives after the original, wave-4, and wave-5 family samples, excluding all target-verified mutants in the MG-49 candidate suite. One triage and generation call per task, up to eight candidates. Preserve method-blind review and all three-run C1/target-mutant gates.",
+  "source_checkpoint_validation": {
+    "candidate_plus_base_repeat_runs": 3,
+    "final_combined_suite_repeat_runs_per_method_task": 3,
+    "guided_target_mutant_repeat_runs": 3,
+    "timeout_seconds_per_run": 900
+  },
+  "wave_policy": {
+    "later_checkpoint_information_used": false,
+    "max_generation_calls": 5,
+    "max_triage_calls": 5,
+    "only_c1_information": true,
+    "per_task_candidate_file_cap": 8,
+    "per_task_generation_calls": 1,
+    "per_task_triage_calls": 1,
+    "regression_outcomes_used": false,
+    "task_scope": [
+      "circuit_eval",
+      "database_migration",
+      "dynamic_buffer",
+      "migrate_configs",
+      "mvvault"
+    ],
+    "task_selection_basis": "Tasks with tests retained by fixed C1 validation gates in wave 4 or 5; no later-checkpoint outcomes used.",
+    "triage_selection": "Next stratified family representatives after the original, wave-4, and wave-5 family samples; exclude target-verified IDs from the MG-49 candidate suite.",
+    "wave": 6
+  }
+}

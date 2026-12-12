@@ -1,0 +1,7 @@
+{
+  "budget_path": "config/mg50_equal_test_count/mg50_wave2_study_budget.json",
+  "change_policy": "New wave-2 addendum; wave-1 locked budget and artifacts remain unchanged.",
+  "experiment_id": "rq1_equal_test_count_mg50_supplemental_wave2_20261127",
+  "format": "rq1-equal-test-count-study-budget-lock/v1",
+  "sha256": "d146729a1e6d6ce2f421a149e4b8b928b0465ca60c0211633c93b87b56c0f1ac"
+}

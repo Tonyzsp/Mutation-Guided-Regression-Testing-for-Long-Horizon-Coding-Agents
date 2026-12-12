@@ -1,0 +1,7 @@
+{
+  "budget_path": "config/mg50_equal_test_count/mg50_wave5_study_budget.json",
+  "change_policy": "Pre-call scope adjustment after confirming l2m has no fresh family; no triage or generation calls had been made under the prior hash. Archived pre-adjustment budget and lock are preserved.",
+  "experiment_id": "rq1_equal_test_count_mg50_supplemental_wave5_20261127",
+  "format": "rq1-equal-test-count-study-budget-lock/v1",
+  "sha256": "818de83eb431bdb76ce6a95dc94d0de9f41bbb0cfe2f3518f65f13145a4a4df3"
+}

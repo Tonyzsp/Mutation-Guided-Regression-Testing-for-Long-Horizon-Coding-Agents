@@ -77,4 +77,4 @@ Early pilot, controlled-pairwise, MG v1/v2 recovery, and Vanilla v1/v2 protocol 
 
 ## Git and artifact policy
 
-Commit reusable source, schemas, current protocol documents, and small reviewable summaries. Do not commit extracted checkpoint packages, raw trajectory archives, local candidate/review prompts, hidden/future data, Docker outputs, or private handoff mappings. Large or blinded materials should be distributed as separately checksummed, access-appropriate archives.
+Commit reusable source, schemas, current protocol documents, reusable prompt templates, and small reviewable summaries. Do not commit extracted checkpoint packages, raw trajectory archives, model request/response payloads, hidden/future data, Docker outputs, generated candidate suites, or private handoff mappings. Large or blinded materials should be distributed as separately checksummed, access-appropriate archives.

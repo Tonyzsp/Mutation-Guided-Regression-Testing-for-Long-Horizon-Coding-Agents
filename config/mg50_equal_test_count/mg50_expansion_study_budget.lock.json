@@ -1,0 +1,7 @@
+{
+  "format": "rq1-recovery-study-budget-lock/v2",
+  "experiment_id": "rq1_full_36x1_recovery_v2",
+  "budget_path": "config/mg50_equal_test_count/mg50_expansion_study_budget.json",
+  "sha256": "2c5f8ee41d372c6459c2a30145af3be79533938b048e198ab2e74e604ca51c37",
+  "change_policy": "Byte-normalized copy of the existing immutable recovery-v2 study budget for Windows newline compatibility; numeric values unchanged."
+}

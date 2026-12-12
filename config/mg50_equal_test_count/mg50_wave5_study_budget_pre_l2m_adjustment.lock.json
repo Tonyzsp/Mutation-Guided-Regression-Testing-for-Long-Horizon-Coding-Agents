@@ -1,0 +1,7 @@
+{
+  "budget_path": "config/mg50_equal_test_count/mg50_wave5_study_budget_pre_l2m_adjustment.json",
+  "change_policy": "New limited wave-5 budget; prior MG suite, waves 1-4 and their logs remain immutable.",
+  "experiment_id": "rq1_equal_test_count_mg50_supplemental_wave5_20261127",
+  "format": "rq1-equal-test-count-study-budget-lock/v1",
+  "sha256": "0d9ef87e31e141bdac1c33783c0e7f0979277c99225fda475c6281a24d80e1d9"
+}

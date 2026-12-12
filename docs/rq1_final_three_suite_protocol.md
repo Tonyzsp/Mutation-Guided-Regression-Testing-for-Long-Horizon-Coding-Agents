@@ -60,6 +60,7 @@ If reporting detection share, define it as a method's confirmed unique episodes 
 ## 6. Current source files and reproducibility
 
 - [Script entry-point guide](../scripts/README.md)
+- [Vanilla-50 / MG-50 construction code](../scripts/mg50_equal_test_count/README.md), with reusable prompts in `../prompts/mg50_equal_test_count/` and locked wave settings in `../config/mg50_equal_test_count/`
 - [MG-50 method explainer](mg50_methodology_explainer.md)
 - [Checkpoint package and isolation guide](../artifacts/README.md)
 - `artifacts/results/rq1_equal_test_count_50_20261127/experiment_protocol.md` — local frozen-run protocol copy

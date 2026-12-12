@@ -1,0 +1,48 @@
+{
+  "candidate_review": {
+    "calls_per_method_task_max": 2,
+    "candidates_per_review_call_max": 8,
+    "max_total_calls": 72,
+    "method_blind": true,
+    "reasoning_effort": "medium",
+    "requested_output_tokens_per_call": 2048,
+    "retry_policy": "One blind review call per generation wave and task; do not repeat an attempted review. Malformed or failed review retains no candidates.",
+    "reviewer_model": "gpt-6-luna"
+  },
+  "experiment_id": "rq1_equal_test_count_mg50_supplemental_wave2_20261127",
+  "format": "rq1-recovery-v2-generator-adapter-budget/v1",
+  "generation": {
+    "max_calls_per_method_task": 1,
+    "max_candidates_per_method_task": 4,
+    "model": "gpt-6-luna",
+    "reasoning_effort": "medium",
+    "requested_output_tokens_per_call": 4096,
+    "requested_output_tokens_per_method_task": 4096
+  },
+  "model": {
+    "decoding": "Codex service default",
+    "model_id": "gpt-6-luna",
+    "provider": "openai_codex",
+    "reasoning_effort": "medium",
+    "temperature": null
+  },
+  "mutant_hint_selection": {
+    "guided_max_hints_per_task": 16
+  },
+  "scope": "Supplemental C1-only MG-50 generation wave 2. One new independent call per eligible task, with cumulative limits of at most two generation calls and eight candidate files per task across waves 1 and 2. No equal-generation-budget claim.",
+  "source_checkpoint_validation": {
+    "candidate_plus_base_repeat_runs": 3,
+    "final_combined_suite_repeat_runs_per_method_task": 3,
+    "guided_target_mutant_repeat_runs": 3,
+    "timeout_seconds_per_run": 900
+  },
+  "wave_policy": {
+    "cfgpipe_policy": "Exclude from wave 2 because the wave-1 CLI process was launched but its response could not be captured; do not retry an uncertain model attempt.",
+    "cumulative_candidate_file_cap_per_task": 8,
+    "cumulative_generation_call_cap_per_task": 2,
+    "later_checkpoint_information_used": false,
+    "only_c1_information": true,
+    "prior_wave": "artifacts/results/rq1_equal_test_count_50_20261127/mg_50/generation_summary.json",
+    "wave": 2
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "candidate_review": {
+    "calls_per_method_task_max": 1,
+    "candidates_per_review_call_max": 4,
+    "max_total_calls": 25,
+    "method_blind": true,
+    "reasoning_effort": "medium",
+    "requested_output_tokens_per_call": 2048,
+    "retry_policy": "One method-blind C1 review call per task in this wave; never repeat an attempted review. Failed or malformed review retains no candidates.",
+    "reviewer_model": "gpt-6-luna"
+  },
+  "experiment_id": "rq1_equal_test_count_mg50_supplemental_wave3_20261127",
+  "format": "rq1-recovery-v2-generator-adapter-budget/v1",
+  "generation": {
+    "max_calls_per_method_task": 1,
+    "max_candidates_per_method_task": 4,
+    "model": "gpt-6-luna",
+    "reasoning_effort": "medium",
+    "requested_output_tokens_per_call": 4096,
+    "requested_output_tokens_per_method_task": 4096
+  },
+  "model": {
+    "decoding": "Codex service default",
+    "model_id": "gpt-6-luna",
+    "provider": "openai_codex",
+    "reasoning_effort": "medium",
+    "temperature": null
+  },
+  "mutant_hint_selection": {
+    "guided_max_hints_per_task": 16
+  },
+  "scope": "Supplemental C1-only MG-50 generation wave 3 to add at most 11 strictly validated tests. One non-retried generation call per eligible task and one blind review call per task; up to four candidates per task. No later-checkpoint information or equal-generation-budget claim.",
+  "source_checkpoint_validation": {
+    "candidate_plus_base_repeat_runs": 3,
+    "final_combined_suite_repeat_runs_per_method_task": 3,
+    "guided_target_mutant_repeat_runs": 3,
+    "timeout_seconds_per_run": 900
+  },
+  "wave_policy": {
+    "already_target_verified_survivors_excluded_from_hints": true,
+    "excluded_tasks": {
+      "cfgpipe": "Exclude this task because a previous generation request had an uncaptured response; do not retry an uncertain model attempt."
+    },
+    "later_checkpoint_information_used": false,
+    "max_blind_review_calls": 25,
+    "max_generation_calls": 25,
+    "only_c1_information": true,
+    "per_task_candidate_file_cap": 4,
+    "per_task_generation_calls": 1,
+    "prior_frozen_suite": "artifacts/results/rq1_equal_test_count_50_20261127/mg_50/frozen_suite",
+    "prior_waves": [
+      "artifacts/results/rq1_equal_test_count_50_20261127/mg_50/generation_summary.json",
+      "artifacts/results/rq1_equal_test_count_50_20261127/mg_50/generation_summary_wave2.json"
+    ],
+    "regression_outcomes_used": false,
+    "wave": 3
+  }
+}
