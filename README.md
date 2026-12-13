@@ -73,7 +73,7 @@ The raw checkpoint Release archive contains data that must not be provided to te
 
 ## Historical work
 
-Early pilot, controlled-pairwise, MG v1/v2 recovery, and Vanilla v1/v2 protocol files remain for provenance. They are not separate current comparison cohorts. Current work uses the final three-suite protocol linked above. Historical scripts are retained when needed to reproduce the experiment records that created them; use the current script map rather than choosing a runner by filename alone.
+The root-level [initial RQ1 implementation plan](RQ1_Research_Implementation_Plan_revised.md), early pilot, controlled-pairwise, MG v1/v2 recovery, and Vanilla v1/v2 protocol files remain for provenance. The old plan and dated status pages are explicitly marked as archived; they are not current instructions or separate comparison cohorts. Current work uses the final three-suite protocol linked above. Historical scripts are retained when needed to reproduce prior records; use the current script map rather than choosing a runner by filename alone.
 
 ## Git and artifact policy
 

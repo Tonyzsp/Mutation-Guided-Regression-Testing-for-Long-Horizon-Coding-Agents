@@ -1,5 +1,7 @@
 # Gate 1 Decisions for the First RQ1 Generation Run
 
+> **Archived pilot settings — not current.** These low-reasoning, three-call limits were decided for the first `eve_route_planner/C1` pilot. The final study uses the frozen Original / Vanilla-50 / MG-50 suites and the current [three-suite protocol](rq1_final_three_suite_protocol.md); do not apply this pilot budget to current runs.
+
 These settings are adopted by B for the first pilot at `eve_route_planner/C1`.
 They apply unchanged to Vanilla and Mutation-Guided. They should be accepted by A
 before interpreting later-checkpoint results as the formal RQ1 outcome.

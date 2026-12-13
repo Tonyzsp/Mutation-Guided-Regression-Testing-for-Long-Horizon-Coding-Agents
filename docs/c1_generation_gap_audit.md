@@ -1,5 +1,7 @@
 # C1 Test-Gap and Generation-Configuration Audit
 
+> **Archived audit snapshot.** This report records the October 2026 generation-repair stage and its cohort-specific findings. Its instructions to replace candidates are historical; the final frozen suites and current rules are defined in the [final three-suite protocol](rq1_final_three_suite_protocol.md).
+
 Date: 2026-10-18
 
 ## Cohort data-integrity correction (2026-10-19)

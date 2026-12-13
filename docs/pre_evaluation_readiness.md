@@ -1,5 +1,7 @@
 # RQ1 Pre-evaluation Preparation
 
+> **Archived status snapshot — not current.** The readiness decision and task counts below were recorded on 2026-11-14, before the final Vanilla-50/MG-50 comparison was assembled. Use the [final three-suite protocol](rq1_final_three_suite_protocol.md) for current scope and status.
+
 **Status date:** 2026-11-14 (America/New_York)
 
 **Phase decision:** Validation phase closed; proceed to full development.

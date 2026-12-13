@@ -2,6 +2,8 @@
 
 **Experiment ID:** `controlled_pairwise_v1_20261019`
 
+> **Historical diagnostic pilot — not the final RQ1 comparison.** Its small three-task paired generation design is retained as method-validation evidence. Current reporting uses the frozen Original / Vanilla-50 / MG-50 suites and the [final three-suite protocol](rq1_final_three_suite_protocol.md).
+
 **Purpose:** Measure whether showing an LLM one already-known, specification-grounded surviving-mutant diff helps it produce a valid test that kills that mutant. This is a diagnostic experiment; it does not measure later-checkpoint regression detection and does not answer RQ1 directly.
 
 ## Design

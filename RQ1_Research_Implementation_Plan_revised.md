@@ -1,4 +1,6 @@
-# RQ1 研究实施与双人协作计划
+# Archived: RQ1 Research Implementation and Two-Person Collaboration Plan
+
+> **已归档，不是当前实验协议。** 这是项目早期的双人分工计划，采用了“相同测试生成预算”的比较设定，并把 Vanilla、MG 与 checkpoint 评估按 A/B 侧拆分。当前课程项目使用 **Original、Vanilla-50、MG-50** 三套冻结测试，并按相同的新增测试数量进行比较；请以[最终三套件流程](docs/rq1_final_three_suite_protocol.md)和[项目首页](README.md)为准。下文仅保留为研究计划演变记录，不应用于配置或运行当前实验。
 
 **项目：** Mutation-Guided Regression Testing for Long-Horizon Coding Agents  
 **目标范围：** 建立可复现的研究流水线，取得 RQ1 的首批真实实验结果；暂不展开 RQ2 的覆盖控制统计和 RQ3 的 operator/domain 深入分析。  

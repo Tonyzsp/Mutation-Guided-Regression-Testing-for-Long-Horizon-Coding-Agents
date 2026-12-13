@@ -1,5 +1,7 @@
 # Gate 2 Checkpoint Integration
 
+> **Archived integration snapshot — status below is historical.** It describes the October 2026 setup and outstanding work at that time. The current code and evaluation sequence are documented in the [final three-suite protocol](rq1_final_three_suite_protocol.md) and [script guide](../scripts/README.md).
+
 **Date:** 2026-10-17
 
 **Status:** Static package integration, B-tool container smoke, and the real
