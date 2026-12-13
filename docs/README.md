@@ -9,13 +9,8 @@
 
 ## Historical records
 
-The following files preserve earlier plans, pilots, freezes, and recovery stages. Their counts and commands are scoped to the dated cohort in each file and do not override the final three-suite protocol. The archived initial plan and checkpoint gates are retained as history, not current instructions.
+The following files preserve prior experiment protocols, pilots, and result records. Their counts and commands apply only to the dated cohort in each file and do not override the final three-suite protocol.
 
-- [Initial RQ1 implementation plan](../RQ1_Research_Implementation_Plan_revised.md) — early two-person plan with an equal-generation-budget design; superseded by the final equal-added-test-count comparison.
-- `b_generation_protocol.md` — early B-side implementation details; only the final workflow defines the current cohort.
-- `experiment_protocol.md` — initial shared RQ1 plan and early status table.
-- `gate1_decisions_v1.md` and `gate2_checkpoint_integration.md` — first-run budgets and integration status, now superseded.
-- `pre_evaluation_readiness.md` and `c1_generation_gap_audit.md` — dated preparation and gap-audit snapshots; their status statements are historical.
 - `rq1_mutation_guided_unified_protocol.md` — MG-25 v1/v2 stage.
 - `rq1_vanilla_final_v2_protocol.md` — Vanilla v5 / 65-retained stage.
 - `rq1_formal_protocol_and_budget_v1.md` — original preregistered budget and design.

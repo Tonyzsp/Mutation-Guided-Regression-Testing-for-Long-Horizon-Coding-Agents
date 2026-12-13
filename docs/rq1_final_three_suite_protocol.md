@@ -71,4 +71,4 @@ Large checkpoint data, generated suites, raw model calls, and adjudication paylo
 
 ## Historical documents
 
-`docs/experiment_protocol.md`, `docs/rq1_mutation_guided_unified_protocol.md`, and `docs/rq1_vanilla_final_v2_protocol.md` preserve earlier study stages. They should not override this final three-suite comparison definition. V1/v2 recovery and controlled-pairwise work remain historical evidence, not additional final cohorts.
+`docs/rq1_mutation_guided_unified_protocol.md` and `docs/rq1_vanilla_final_v2_protocol.md` preserve earlier study stages. They should not override this final three-suite comparison definition. V1/v2 recovery and controlled-pairwise work remain historical evidence, not additional final cohorts.

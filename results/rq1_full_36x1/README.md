@@ -35,7 +35,7 @@ solved (10.7%); 80/196 core solved (40.8%); mean total test pass rate 0.651.
 These are **trajectory-quality metrics**, not RQ1 regression-detection results.
 The current regression comparison uses separately frozen Original, Vanilla-50,
 and MG-50 suites. Follow `docs/rq1_final_three_suite_protocol.md` for the current
-method and `docs/experiment_protocol.md` only for the original benchmark-run plan.
+method and evaluation workflow.
 
 ## Deliberately excluded raw artifacts
 

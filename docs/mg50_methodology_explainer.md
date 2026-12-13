@@ -142,7 +142,7 @@ C1 规格支持 raw-string template expression，并要求 reply_http 的 body �
 
 ## 复现与核对文件
 
-- 最终三组套件和评估协议：artifacts/results/rq1_equal_test_count_50_20261127/experiment_protocol.md
+- 最终三组套件和评估协议：[rq1_final_three_suite_protocol.md](rq1_final_three_suite_protocol.md)
 - MG 候选首次失败与阶段统计：artifacts/results/rq1_equal_test_count_50_20261127/mg50_generation_effectiveness_20261128/
 - target checks 及生成调用统计：artifacts/results/rq1_equal_test_count_50_20261127/final_three_suite_metrics_20261128/generation_and_target_checks.json
 - 冻结测试及 suite hash：artifacts/mg50_final/<task>/C1/suite_manifest.json
